@@ -16,7 +16,7 @@
   <style>
     /* ==========================================================================
        ГИБРИДНАЯ ПАЛИТРА: ШВЕДСКИЙ МИНИМАЛИЗМ + ДРАЙВ СТУДИИ ЛЕБЕДЕВА
-       Строго без внешних шрифтов и CDN (полная автономность и 152-ФЗ)
+       Строго без внешних шрифтов, трекеров и CDN (полная автономность и 152-ФЗ)
        ========================================================================== */
     :root {
       --bg: #F7F7F4;            /* Теплый скандинавский светлый фон */
@@ -49,7 +49,7 @@
       --ink: #F2F2ED;           /* Светлый читаемый текст */
       --ink-muted: #A6A69E;     /* Вторичный текст в ночи */
       --line-strong: #F2F2ED;   /* Контрастные разделители в темной теме */
-      --line-soft: #333330;     /* Внутренние линии */
+      --line-soft: #333330;     /* Внутренняя сетка */
 
       --vermilion: #F04433;
       --vermilion-hover: #FF5949;
@@ -258,7 +258,7 @@
     .nav-desktop {
       display: none;
       align-items: center;
-      gap: 28px;
+      gap: 22px;
     }
 
     .nav-link {
@@ -386,7 +386,14 @@
       line-height: 1.55;
       color: var(--ink-muted);
       max-width: 540px;
-      margin-bottom: 34px;
+      margin-bottom: 30px;
+    }
+
+    .hero-sublink {
+      margin-top: 18px;
+      margin-bottom: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
     }
 
     /* Портретная рамка с четкой границей и жесткой тенью */
@@ -487,7 +494,68 @@
     }
 
     /* ==========================================================================
-       БЛОК 4. КАК ПРОХОДИТ РАБОТА (2 КОЛОНКИ)
+       БЛОК 4. КАК ЭТО ВЫГЛЯДИТ НА ПРАКТИКЕ (ОБЕЗЛИЧЕННЫЕ ПРИМЕРЫ)
+       ========================================================================== */
+    .examples-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line-strong);
+      border-left: 1px solid var(--line-strong);
+      background-color: var(--surface);
+    }
+
+    .example-card {
+      padding: 28px 26px;
+      border-right: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .example-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+    }
+
+    .example-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .example-step {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .example-step strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .examples-note {
+      margin-top: 18px;
+      margin-bottom: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       БЛОК 5. КАК ПРОХОДИТ РАБОТА (2 КОЛОНКИ)
        ========================================================================== */
     .approach-grid {
       display: grid;
@@ -527,7 +595,7 @@
     }
 
     /* ==========================================================================
-       БЛОК 5. ОБО МНЕ И ОБРАЗОВАНИИ (ШВЕЙЦАРСКАЯ ТАБЛИЦА)
+       БЛОК 6. ОБО МНЕ И ОБРАЗОВАНИИ (ШВЕЙЦАРСКАЯ ТАБЛИЦА)
        ========================================================================== */
     .about-story {
       font-size: clamp(19px, 2.2vw, 23px);
@@ -589,7 +657,7 @@
     }
 
     /* ==========================================================================
-       БЛОК 6. ФОРМАТ, ЦЕНА И ПРАВИЛА (ЖЕЛТАЯ КАРТОЧКА + ПРАВИЛА)
+       БЛОК 7. ФОРМАТ, ЦЕНА И ПРАВИЛА (ЖЕЛТАЯ КАРТОЧКА + ПРАВИЛА)
        ========================================================================== */
     .pricing-grid {
       display: grid;
@@ -658,6 +726,7 @@
     .price-note {
       font-size: 15px;
       font-weight: 600;
+      line-height: 1.45;
       margin: 0;
       padding-top: 14px;
       border-top: 1.5px solid var(--yellow-ink);
@@ -670,8 +739,19 @@
       padding: 34px 30px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 16px;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .rules-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rules-block + .rules-block {
+      padding-top: 20px;
+      border-top: 1px solid var(--line-soft);
     }
 
     .rules-label {
@@ -684,18 +764,139 @@
     }
 
     .rules-text {
-      font-size: 17px;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       БЛОК 8. ЧАСТЫЕ ВОПРОСЫ (НАТИВНЫЙ HTML ACCORDION БЕЗ JS)
+       ========================================================================== */
+    .faq-list {
+      border-top: 2px solid var(--line-strong);
+      background-color: var(--surface);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .faq-q {
+      list-style: none;
+      cursor: pointer;
+      padding: 22px 24px;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background-color 0.15s ease;
+    }
+
+    .faq-q::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-q:hover {
+      background-color: var(--stone);
+    }
+
+    .faq-q::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--vermilion);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .faq-item[open] .faq-q::after {
+      content: "-";
+    }
+
+    .faq-a {
+      padding: 0 24px 22px;
+      font-size: 16px;
       line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 780px;
+    }
+
+    .faq-a p {
       margin: 0;
     }
 
     /* ==========================================================================
-       БЛОК 7. ФИНАЛЬНЫЙ ЭКРАН, ДОКУМЕНТЫ И ФУТЕР
+       БЛОК 9. МЯГКИЙ ВХОД ДЛЯ ХОЛОДНОГО ТРАФИКА (БОТ «ДВОР» + КАНАЛ)
+       ========================================================================== */
+    .warmup-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .warmup-card {
+      background-color: var(--surface);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .warmup-card-accent {
+      background-color: var(--stone);
+      border-top: 4px solid var(--vermilion);
+    }
+
+    .warmup-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .warmup-title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .warmup-text {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       БЛОК 10. ФИНАЛЬНЫЙ ЭКРАН, ДОКУМЕНТЫ И ФУТЕР
        ========================================================================== */
     .cta-text {
       font-size: clamp(19px, 2.3vw, 24px);
       line-height: 1.5;
-      max-width: 720px;
+      max-width: 740px;
       margin-bottom: 34px;
     }
 
@@ -737,7 +938,7 @@
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 20px 24px;
     }
 
     .footer-copy {
@@ -790,6 +991,10 @@
         grid-column: span 2;
       }
 
+      .examples-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
       .boundary-card {
         grid-template-columns: 260px 1fr;
         gap: 36px;
@@ -817,6 +1022,11 @@
       .pricing-grid {
         grid-template-columns: 0.95fr 1.05fr;
         gap: 36px;
+      }
+
+      .warmup-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
       }
 
       .docs-box {
@@ -863,9 +1073,11 @@
 
       <nav class="nav-desktop" aria-label="Основная навигация">
         <a href="#requests" class="nav-link">Запросы</a>
+        <a href="#examples" class="nav-link">Примеры</a>
         <a href="#approach" class="nav-link">Как работаю</a>
         <a href="#about" class="nav-link">Обо мне</a>
         <a href="#pricing" class="nav-link">Цена</a>
+        <a href="#faq" class="nav-link">FAQ</a>
         <a href="#docs" class="nav-link">Документы</a>
       </nav>
 
@@ -885,9 +1097,11 @@
     <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация">
       <div class="mobile-nav-list">
         <a href="#requests" class="mobile-nav-link">Запросы</a>
+        <a href="#examples" class="mobile-nav-link">Примеры</a>
         <a href="#approach" class="mobile-nav-link">Как работаю</a>
         <a href="#about" class="mobile-nav-link">Обо мне</a>
         <a href="#pricing" class="mobile-nav-link">Цена</a>
+        <a href="#faq" class="mobile-nav-link">FAQ</a>
         <a href="#docs" class="mobile-nav-link">Документы</a>
       </div>
     </nav>
@@ -908,10 +1122,13 @@
           <p class="hero-lead">Помогаю выбраться из выгорания, хронической усталости и ощущения тупика - с опорой на голову и тело. Спокойно, прямо и без заумных лекций.</p>
 
           <div class="btn-group">
-            <!-- ГДЕ МЕНЯТЬ ССЫЛКИ НА ЗАПИСЬ И ТЕЛЕГРАМ (МЕСТО 1) -->
             <a href="https://t.me/difive" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Написать в Телеграм</a>
-            <a href="https://dikidi.net/1781425" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Записаться через Дикиди</a>
+            <a href="https://t.me/krapiva_i_palka_bot?start=site_test" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Тест: усталость или выгорание?</a>
           </div>
+
+          <p class="hero-sublink">
+            Хотите сначала присмотреться? Почитайте тексты и послушайте голосовые в <a href="https://t.me/cibulskiy_psy" target="_blank" rel="noopener noreferrer" class="link-cobalt">канале @cibulskiy_psy</a>.
+          </p>
         </div>
 
         <div class="hero-photo-wrap">
@@ -970,12 +1187,79 @@
     </section>
 
     <!-- ======================================================================
-         БЛОК 4. КАК ПРОХОДИТ РАБОТА
+         БЛОК 4. КАК ЭТО ВЫГЛЯДИТ НА ПРАКТИКЕ (ОБЕЗЛИЧЕННЫЕ ПРИМЕРЫ)
+         ====================================================================== -->
+    <section id="examples" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">02 / Примеры</span>
+          <h2 class="section-title">Как это выглядит на практике</h2>
+        </div>
+
+        <div class="examples-grid">
+          <article class="example-card">
+            <span class="example-tag">Ситуация 01</span>
+            <h3 class="example-title">Выходные больше не спасают</h3>
+            <p class="example-step">
+              <strong>На старте</strong>
+              Работа идет по инерции, сон не чинит, вечером залипаете в телефоне до двух ночи - просто чтобы хоть немного побыть одному.
+            </p>
+            <p class="example-step">
+              <strong>Что делаем</strong>
+              Разбираем, куда реально утекают силы, где тело держит зажим и какие привычные «надо» выжимают вас досуха.
+            </p>
+            <p class="example-step">
+              <strong>К чему идем</strong>
+              Возвращается живой отдых, понятная опора в теле и спокойное право не тащить на себе лишнее.
+            </p>
+          </article>
+
+          <article class="example-card">
+            <span class="example-tag">Ситуация 02</span>
+            <h3 class="example-title">Каменные плечи и привычка терпеть</h3>
+            <p class="example-step">
+              <strong>На старте</strong>
+              Фоновая тревога, ком в горле, сжатая челюсть. Проще промолчать и согласиться, чем сказать «нет» и потом мучиться от вины.
+            </p>
+            <p class="example-step">
+              <strong>Что делаем</strong>
+              Ищем, зачем когда-то понадобилась такая стратегия выживания, учимся замечать злость до срыва и тренируем прямые отказы.
+            </p>
+            <p class="example-step">
+              <strong>К чему идем</strong>
+              Зажим отпускает, а говорить «нет» получается без скандала и самобичевания. Поначалу дискомфортно, потом становится заметно легче.
+            </p>
+          </article>
+
+          <article class="example-card">
+            <span class="example-tag">Ситуация 03</span>
+            <h3 class="example-title">Вроде все нормально, но внутри тупик</h3>
+            <p class="example-step">
+              <strong>На старте</strong>
+              Старые цели отвалились, новые не цепляют. Любая мысль про перемены вызывает ступор и тревогу перед выбором.
+            </p>
+            <p class="example-step">
+              <strong>Что делаем</strong>
+              Отделяем ваши реальные желания от чужих ожиданий, снимаем страх ошибиться и проверяем опоры на реальность.
+            </p>
+            <p class="example-step">
+              <strong>К чему идем</strong>
+              Появляется ясность, на что можно опереться сейчас, и трезвые, выполнимые шаги вперед.
+            </p>
+          </article>
+        </div>
+
+        <p class="examples-note">Это обобщенные типовые сценарии из практики без персональных данных реальных клиентов.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         БЛОК 5. КАК ПРОХОДИТ РАБОТА
          ====================================================================== -->
     <section id="approach" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-index">02 / Подход</span>
+          <span class="section-index">03 / Подход</span>
           <h2 class="section-title">Как проходит работа</h2>
         </div>
 
@@ -997,12 +1281,12 @@
     </section>
 
     <!-- ======================================================================
-         БЛОК 5. ОБО МНЕ И ОБРАЗОВАНИИ
+         БЛОК 6. ОБО МНЕ И ОБРАЗОВАНИИ
          ====================================================================== -->
     <section id="about" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-index">03 / Обо мне</span>
+          <span class="section-index">04 / Обо мне</span>
           <h2 class="section-title">Обо мне и образовании</h2>
         </div>
 
@@ -1065,20 +1349,19 @@
     </section>
 
     <!-- ======================================================================
-         БЛОК 6. ФОРМАТ, ЦЕНА И ПРАВИЛА
+         БЛОК 7. ФОРМАТ, ЦЕНА И ПРАВИЛА
          ГДЕ МЕНЯТЬ ЦЕНУ: измените суммы в блоках .price-value ниже.
          ====================================================================== -->
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-index">04 / Условия</span>
+          <span class="section-index">05 / Условия</span>
           <h2 class="section-title">Формат, цена и правила</h2>
         </div>
 
         <div class="pricing-grid">
           <div class="price-card">
             <div class="price-meta">Индивидуальная сессия / 65 минут</div>
-            <!-- ЦЕНЫ КОНСУЛЬТАЦИЙ -->
             <div class="price-rows">
               <div class="price-row">
                 <span class="price-format">Онлайн по видеосвязи</span>
@@ -1089,44 +1372,140 @@
                 <span class="price-value">4 500 ₽</span>
               </div>
             </div>
-            <p class="price-note">Первые 3 встречи по 100% предоплате, далее по постоплате</p>
+            <p class="price-note">Оплата поштучно за 1 встречу: первые 3 сессии - по 100% предоплате перед встречей, далее - по постоплате.</p>
           </div>
 
           <div class="rules-card">
-            <span class="rules-label">Правила переноса и отмены</span>
-            <p class="rules-text">Слот бронируется за вами. Если планы поменялись, предупредите пожалуйста минимум за 24 часа - спокойно перенесем встречу. При отмене позже этого срока забронированное время оплачивается полностью.</p>
+            <div class="rules-block">
+              <span class="rules-label">Как проходит запись</span>
+              <ol class="steps-list">
+                <li>Пишете мне в Телеграм (@difive) пару предложений, с чем хотите прийти.</li>
+                <li>Сверяем запрос и выбираем удобный день (ссылку на выбор слота пришлю в переписке).</li>
+                <li>Заполняете форму согласия по 152-ФЗ и оплачиваете одну ближайшую встречу.</li>
+                <li>Получаете ссылку на видеосвязь (Яндекс Телемост / Zoom / мессенджер) или адрес кабинета в Москве.</li>
+              </ol>
+            </div>
+
+            <div class="rules-block">
+              <span class="rules-label">Правила переноса и отмены</span>
+              <p class="rules-text">Слот бронируется за вами. Если планы поменялись, предупредите пожалуйста минимум за 24 часа - спокойно перенесем встречу. При отмене позже этого срока забронированное время оплачивается полностью.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         БЛОК 7. ФИНАЛЬНЫЙ ЭКРАН
+         БЛОК 8. ЧАСТЫЕ ВОПРОСЫ (FAQ)
          ====================================================================== -->
-    <section class="section">
+    <section id="faq" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-index">05 / Запись</span>
-          <h2 class="section-title">Если такой подход откликается</h2>
+          <span class="section-index">06 / Вопросы</span>
+          <h2 class="section-title">Частые вопросы перед стартом</h2>
         </div>
 
-        <p class="cta-text">Напишите мне в Телеграм в паре предложений, с чем хотите прийти - так мы еще на берегу поймем, смогу ли я быть полезен, и подберем время. Можно также выбрать слот в Дикиди или сразу заполнить форму согласия ниже.</p>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-q">Нужно ли оплачивать сразу 3 встречи вперед?</summary>
+            <div class="faq-a">
+              <p>Нет. Оплата всегда идет поштучно - за одну ближайшую встречу. Первые три сессии вы оплачиваете заранее перед каждой из них (3 000 ₽ онлайн или 4 500 ₽ очно), а начиная с четвертой - после встречи.</p>
+            </div>
+          </details>
 
-        <div class="btn-group">
-          <!-- ГДЕ МЕНЯТЬ ССЫЛКИ НА ЗАПИСЬ И ТЕЛЕГРАМ (МЕСТО 2) -->
-          <a href="https://t.me/difive" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Написать в Телеграм</a>
-          <a href="https://dikidi.net/1781425" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Записаться через Дикиди</a>
+          <details class="faq-item">
+            <summary class="faq-q">А если я не умею четко сформулировать свой запрос?</summary>
+            <div class="faq-a">
+              <p>Это нормально. В переписке хватит 2-3 живых фраз своими словами - вроде «устал, ничего не радует, не понимаю куда дальше». На первой встрече спокойно распутаем, что сейчас давит сильнее всего.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">Есть ли бесплатный пробный созвон перед первой встречей?</summary>
+            <div class="faq-a">
+              <p>Бесплатных созвонов я не провожу - начинаем сразу с полноценной 65-минутной сессии, потому что первая встреча никогда не урезается. Оплачивается только она, дальше вы сами решаете, идем ли мы вместе. До записи можно спокойно задать пару вопросов в @difive, послушать голосовые в канале @cibulskiy_psy или пройти 2-минутный тест в боте.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">Вы работаете как психолог или с массажем?</summary>
+            <div class="faq-a">
+              <p>На консультациях я работаю строго как психолог - без массажа и физического контакта. Опыт работы с телом помогает точнее замечать, как стресс и злость оседают в зажимах и дыхании, и подключать мягкие телесные упражнения прямо на сессии.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">Как устроена конфиденциальность и защита данных?</summary>
+            <div class="faq-a">
+              <p>Перед началом работы вы читаете публичную оферту, NDA и заполняете форму информированного согласия на российских серверах (Яндекс Формы). Я зарегистрирован как оператор ПДн в реестре РКН (№ 77-25-501192). Все, что происходит на сессиях, остается строго между нами (для супервизии допустим только полностью обезличенный разбор без имен и узнаваемых деталей).</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         БЛОК 8. ДОКУМЕНТЫ И ИНФОРМИРОВАННОЕ СОГЛАСИЕ
+         БЛОК 9. ЕСЛИ ПОКА РАНО ЗАПИСЫВАТЬСЯ (МЯГКИЙ ПРОГРЕВ)
+         ====================================================================== -->
+    <section id="warmup" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">07 / Познакомиться</span>
+          <h2 class="section-title">Если пока не готовы записываться</h2>
+        </div>
+
+        <div class="warmup-grid">
+          <div class="warmup-card warmup-card-accent">
+            <div>
+              <span class="warmup-label">Бесплатно и анонимно / 2 минуты</span>
+              <h3 class="warmup-title">Бот «Двор» и тест на выгорание</h3>
+              <p class="warmup-text">Если неделя доконала, можно буквально выпустить пар в бесплатном дворике в Телеграме - порубить крапиву палкой, потрогать траву и разбить пару бутылок об забор ПО-2. Там же лежит анонимный тест из 6 вопросов «Усталость или выгорание?» без регистрации и сбора данных.</p>
+            </div>
+            <div class="btn-group">
+              <a href="https://t.me/krapiva_i_palka_bot?start=site" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Зайти во двор и пройти тест</a>
+            </div>
+          </div>
+
+          <div class="warmup-card">
+            <div>
+              <span class="warmup-label">Тексты и голос / без спама</span>
+              <h3 class="warmup-title">Телеграм-канал @cibulskiy_psy</h3>
+              <p class="warmup-text">Спокойные тексты и короткие голосовые про выгорание, границы, злость и тело. Можно не спеша почитать и услышать мой голос до записи.</p>
+            </div>
+            <div class="btn-group">
+              <a href="https://t.me/cibulskiy_psy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Открыть канал</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         БЛОК 10. ФИНАЛЬНЫЙ ЭКРАН ЗАПИСИ
+         ====================================================================== -->
+    <section id="book" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">08 / Запись</span>
+          <h2 class="section-title">Если такой подход откликается</h2>
+        </div>
+
+        <p class="cta-text">Напишите мне в Телеграм в паре предложений, с чем хотите прийти - так мы еще на берегу поймем, смогу ли я быть полезен, и подберем удобное время. После короткой переписки я пришлю ссылку на выбор слота и форму согласия.</p>
+
+        <div class="btn-group">
+          <a href="https://t.me/difive" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Написать в Телеграм</a>
+          <a href="https://t.me/krapiva_i_palka_bot?start=site_test" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Пройти тест за 2 минуты</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         БЛОК 11. ДОКУМЕНТЫ И ИНФОРМИРОВАННОЕ СОГЛАСИЕ
          ====================================================================== -->
     <section id="docs" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-index">06 / Документы</span>
+          <span class="section-index">09 / Документы</span>
           <h2 class="section-title">Документы и согласие</h2>
         </div>
 
@@ -1160,8 +1539,9 @@
     <div class="container footer-inner">
       <div class="footer-top">
         <div class="footer-links">
-          <!-- ССЫЛКИ В ФУТЕРЕ -->
           <a href="https://t.me/cibulskiy_psy" target="_blank" rel="noopener noreferrer" class="link-cobalt">Канал в Телеграме</a>
+          <a href="https://t.me/krapiva_i_palka_bot?start=site" target="_blank" rel="noopener noreferrer" class="link-cobalt">Бот «Двор» и тест</a>
+          <a href="https://www.threads.com/@cibulskiy_psy" target="_blank" rel="noopener noreferrer" class="link-cobalt">Threads</a>
           <a href="https://www.b17.ru/cibulskiy_mihail/" target="_blank" rel="noopener noreferrer" class="link-cobalt">Профиль на B17</a>
           <a href="#docs" class="link-cobalt">Документы</a>
         </div>
